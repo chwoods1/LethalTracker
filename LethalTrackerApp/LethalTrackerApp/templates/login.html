@@ -1,0 +1,11 @@
+{% extends 'home.html' %}
+
+{% block main %}
+
+{% load static %}
+
+
+<h2>Please login with steam:</h2><a href="{% url 'social:begin' 'steam' %}"><img src="{% static 'icons/sits_02.png' %}" alt="Login with Steam">
+</a>
+
+{% endblock %}

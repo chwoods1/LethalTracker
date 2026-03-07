@@ -1,0 +1,233 @@
+body {
+  margin: 0;
+  font-family: "Share Tech Mono", monospace;
+  background-color: #000000;
+}
+
+body p{
+  text-shadow: 3px 3px black;
+  color: #40f939;
+}
+
+body a{
+  text-decoration: none;
+  text-shadow: 3px 3px black;
+  color: #40f939;
+}
+
+.topnav a:hover {
+  color: #E0E0E0;
+}
+
+body h2{
+  text-shadow: 3px 3px black;
+  color: #40f939;
+}
+
+.page404 {
+  color: #40f939;
+}
+
+.searchBarForm {
+  display: flex;
+  padding-top: 15px;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.searchBarInput {
+  width: 300px;
+  padding: 5px;
+  border: 2px solid #ccc;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.searchBarButton {
+  background-color: #FF5733;
+  color: white;
+  padding: 5px 10px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.searchBarButton:hover {
+  background-color: #be4125;
+}
+
+.name-logo {
+  color: #40f939;
+  display: flex;
+  align-items: center; 
+}
+
+.name-logo a{
+  font-size: 20px;
+}
+
+.topnav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: calc(100% - 32px);
+  display: flex;
+  justify-content: space-between;
+  z-index: 1;
+  height: 50px;
+  padding: 0 16px;
+  overflow: hidden;
+  background-color: #2e2e2e;
+  border-bottom: 2px solid #40f939;
+}
+
+.toprightnav {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  left: 5rem;
+  right: 0;
+  height: 100%;
+}
+
+.sidenav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  display: flex;
+  margin-top: 50px;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 200px;
+  height: calc(100vh - 50px);
+  color: #40f939;
+  overflow: hidden;
+  background-color: #af2e11;
+  transition: transform 0.3s ease;
+}
+
+.overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 99;
+}
+
+.sidenav a {
+  float: left;
+  text-align: center;
+  padding: 14px 16px;
+  font-size: 17px;
+}
+
+.sidenav a:hover {
+  color:#E0E0E0;
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  border: none;
+  padding: 4px;
+  background: none;
+}
+
+.hamburger span {
+  display: block;
+  width: 24px;
+  height: 3px;
+  background: #40f939;
+}
+
+.nav-entries {
+  margin-top: 20px;
+  padding-left: 15px;
+  display: flex;
+  flex-direction: column;
+}
+
+.nav-entry {
+  display: flex;
+  align-items: center;
+}
+
+.bottom-nav-entries {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-entry img {
+  filter: drop-shadow(3px 3px 3px rgba(0, 0, 0, 0.75));
+  width: 20px;
+  height: 20px;
+  object-fit: cover;
+}
+
+.main-content {
+  margin-left: 200px;
+  margin-top: 50px;
+  overflow-y: auto;
+  width: calc(100% - 100px);
+  height: calc(100vh - 50px);
+}
+
+@media (min-width: 1024px){
+  .toprightnav{
+    left:16rem
+  }
+}
+
+@media (max-width: 768px) {
+  .main-content {
+    margin-left: 0;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .hamburger {
+    display: flex;
+  }
+
+  .sidenav {
+    transform: translateX(-200px);
+    z-index: 200;
+  }
+
+  .sidenav.open {
+    transform: translateX(0);
+  }
+
+  .main-content {
+    margin-left: 0;
+  }
+  .name-logo{
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .topnav {
+    position: fixed;
+    align-items: center;
+  }
+  .searchBarInput {
+    width: 100%;
+  }
+  .searchBarForm {
+    padding-right: 15px;
+  }
+}
+
+@media (max-width: 768px) {
+  .nav-entry a{
+    font-size: 90%;
+  }
+  .nav-entries {
+    margin-bottom: 80px;
+  }
+}

@@ -1,0 +1,9 @@
+{% extends 'home.html' %}
+
+{% block main %}
+<div class="page404" style="padding: 0px 10px">
+	<h3 style="color: red;">{{error}}</h3>
+	<span>{{description|linebreaksbr}}</span><br><br>
+	<span style="font-size: 80%">404 Not Found</span>
+</div>
+{% endblock %}

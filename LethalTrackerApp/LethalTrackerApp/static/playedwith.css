@@ -1,0 +1,47 @@
+.friend-container {
+    display: flex;
+    align-items: center;
+    padding: 5px;
+}
+
+.friend-container img {
+    width: 30px;
+    height: 30px;
+    object-fit: cover;
+}
+
+.playerinfo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.nickname-count {
+    width: 485px;
+    display: flex;
+    align-items: center;
+    padding-left: 10px;
+    padding-right: 10px;
+    justify-content: space-between;
+}
+
+.nickname-count a {
+    text-decoration: none;
+    color: #40f939;
+    transition: color 0.3s ease;
+}
+
+.nickname-count a:hover {
+    color: #FF5733;
+}
+
+@media (max-width: 768px) {
+    .nickname-count {
+        width: 100%;
+        padding-left: 0;
+        padding-right: 0;
+    }
+    .nickname-count {
+        justify-content: space-between;
+    }
+}

@@ -1,0 +1,127 @@
+{% extends 'home.html' %}
+{% load static %}
+
+{% block main %}
+<div class="main-inside">
+    <link rel="stylesheet" href="{% static 'playerstats.css' %}">
+
+    <body>
+        {% include 'steamheader.html' %}
+        
+        {% load custom_filters %}
+        <div class="main-container">    
+            <div class="gamerecord-container" id="results">
+                {% for record in page_obj %}
+                    {% include 'matchinfo.html' %}
+                {% endfor %}
+                <div class="pagination">
+                    {% if page_obj.has_previous %}
+                        <a href="?page=1#results">&laquo;</a>
+                        <a href="?page={{ page_obj.previous_page_number }}#results">&larr;</a>
+                    {% endif %}
+                
+                    <a>{{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</a>
+                
+                    {% if page_obj.has_next %}
+                        <a href="?page={{ page_obj.next_page_number }}#results">&rarr;</a>
+                        <a href="?page={{ page_obj.paginator.num_pages }}#results">&raquo;</a>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <div class="stats-container">
+                <div>
+                    <p>Favorite Level:</p>
+                    <div class="favorite-level" style="background-size: cover; background-image: url('{{ best_stats.favoriteLevel|get_levelimg_or_default }}');">
+                        <div class="fname-times">
+                            <p>{{best_stats.favoriteLevel}}</p>
+                            <P>Played:{{best_stats.favoriteLevelCount}}</P>
+                        </div>
+                        <div class="favlvl-lower">
+                            <p style="font-size: 16px;">Best performance:</p>
+                            <div class="lower-favlvl">
+                                <div class="inner-lower-favlvl">
+                                    <img src="{% static "/icons/foot.png" %}" title="How many times the player took a step";>
+                                    <p>{{best_stats.bestStepsTaken}}</p>
+                                </div>
+                                <div class="inner-lower-favlvl">
+                                    <img src="{% static "/icons/scan.png" %}" title="How many times the player has scanned";>
+                                    <p>{{best_stats.bestTimesScanned}}</p>
+                                </div>
+                                <div class="inner-lower-favlvl">
+                                    <img src="{% static "/icons/itemsup.png" %}" title="Total scrap discovered";>
+                                    <p>{{best_stats.bestScrapUpTotal}}</p>
+                                </div>
+                                <div class="inner-lower-favlvl">
+                                    <img src="{% static "/icons/ship.png" %}" title="Total scrap taken to ship";>
+                                    <p>{{best_stats.bestScrapToShip}}</p>
+                                </div>
+                                <div class="inner-lower-favlvl">
+                                    <img src="{% static "/icons/clock.png" %}" title="Time spent alive before dying or the moon ending";>
+                                    <p>{{best_stats.bestTimeAlive}}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p>Average performance from all matches</p>
+                <div class="averagestats-other">
+                    
+                    <div class="inner-lower-game-entry">
+                        <img src="{% static "/icons/foot.png" %}">
+                        <p>{{ best_stats.avgSteps|floatformat:"0" }}</p>
+                    </div>
+                    <div class="inner-lower-game-entry">
+                        <img src="{% static "/icons/scan.png" %}">
+                        <p>{{ best_stats.avgSteps|floatformat:"0" }}</p>
+                    </div>
+                    <div class="inner-lower-game-entry">
+                        <img src="{% static "/icons/itemsup.png" %}";>
+                        <p>{{ best_stats.avgScrapUp|floatformat:"0" }}</p>
+                    </div>
+                    <div class="inner-lower-game-entry">
+                        <img src="{% static "/icons/ship.png" %}">
+                        <p>{{ best_stats.avgScrapShip|floatformat:"0" }}</p>
+                    </div>
+                    <div class="inner-lower-game-entry">
+                        <img src="{% static "/icons/clock.png" %}">
+                        <p>{{ best_stats.avgTimeAlive|floatformat:"0" }}</p>
+                    </div>
+                </div>
+                <p>Total performance from all matches</p>
+                <div class="averagestats-other">
+                    <div class="inner-lower-game-entry">
+                        <img src="{% static "/icons/dead.png" %}">
+                        <p>{{ best_stats.deathCount}}</p>
+                    </div>
+                    <div class="inner-lower-game-entry">
+                        <img src="{% static "/icons/dead.png" %}">
+                        <p>{{ best_stats.deathPercent|floatformat:"0" }}%</p>
+                    </div>
+                    <div class="inner-lower-game-entry">
+                        <img src="{% static "/icons/itemsup.png" %}">
+                        <p>{{ best_stats.highestScrapUp|floatformat:"0" }}</p>
+                    </div>
+                    <div class="inner-lower-game-entry">
+                        <img src="{% static "/icons/ship.png" %}">
+                        <p>{{ best_stats.highestScrapShip|floatformat:"0" }}</p>
+                    </div>
+                    <div class="inner-lower-game-entry">
+                        <img src="{% static "/icons/scan.png" %}">
+                        <p>{{ best_stats.highestTimeAlive|floatformat:"0" }}</p>
+                    </div>
+                </div>
+                <div class="inner-stats-container">
+                    <h2>Frequently plays with:</h2>
+                    {% for player in played_with %}
+                        {% include 'playedwith.html' %}
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </body>
+
+    </html>
+</div>
+{% endblock %}
+

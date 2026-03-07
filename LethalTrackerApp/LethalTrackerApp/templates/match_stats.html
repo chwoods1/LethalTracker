@@ -1,0 +1,71 @@
+{% extends 'home.html' %}
+{% load static %}
+{% load custom_filters %}
+
+{% block main %}
+<div class="main-inside">
+    <link rel="stylesheet" href="{% static 'matchstats.css' %}">
+
+    <body>
+        <div class="match-header" style="background-image: url('{{ match_stats.0.record.levelName|get_levelimg_or_default }}');">
+            <div class="match-header-upper">
+                <div class="levelname-death">
+                    <div style="display: flex; align-items: center;">
+                        <h2>{{ match_stats.0.record.levelName }}</h2>
+                        <img src="{{ match_stats.0.record.weather|get_weathericon }}">
+                    </div>
+                </div>
+                <div class="seed">
+                    <img src="{% static '/icons/seed.png' %}">
+                    <p>{{ match_stats.0.record.moonSeed }}</p>
+                </div>
+            </div>
+        </div>
+
+        <div style="margin-top: 20px; width: 100%; max-width: 1204px;">
+            <h2 style="color: #40f939; margin-bottom: 15px;">Player Performance</h2>
+            
+            {% for player in match_stats %}
+            <div class="player-card">
+                <div class="player-info">
+                    <img src="{% if player.profilePic %}{{ player.profilePic }}{% else %}{% static '/icons/user.png' %}{% endif %}">
+                    <p>
+                        <a href="{% url 'player_stats' steamid=player.record.steamID %}">
+                            {{ player.nickname }}
+                        </a>
+                    </p>
+                </div>
+
+                <div class="player-stats">
+                    <div class="stat-item">
+                        <img src="{% static '/icons/foot.png' %}" title="Steps taken">
+                        <p>{{ player.record.stepsTaken }}</p>
+                    </div>
+                    <div class="stat-item">
+                        <img src="{% static '/icons/scan.png' %}" title="Times scanned">
+                        <p>{{ player.record.timesScanned }}</p>
+                    </div>
+                    <div class="stat-item">
+                        <img src="{% static '/icons/itemsup.png' %}" title="Scrap discovered">
+                        <p>{{ player.record.scrapUpTotal }}</p>
+                    </div>
+                    <div class="stat-item">
+                        <img src="{% static '/icons/ship.png' %}" title="Scrap to ship">
+                        <p>{{ player.record.scrapToShip }}</p>
+                    </div>
+                    <div class="stat-item">
+                        <img src="{% static '/icons/clock.png' %}" title="Time alive">
+                        <p>{{ player.record.timeAlive }}</p>
+                    </div>
+                </div>
+                <div class="death-stat">
+                        <img src="{{ player.record.causeOfDeath|get_deathicon }}">
+                        <p>{{ player.record.causeOfDeath|get_playerdeath }}</p>
+                    </div>
+            </div>
+            {% endfor %}
+        </div>
+
+    </body>
+</div>
+{% endblock %}

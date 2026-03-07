@@ -1,0 +1,89 @@
+body {
+	color: #40f939;
+	background: linear-gradient(0deg,rgba(0, 0, 0, 1) 0%, #054D1F 100%);
+	background-attachment: fixed;
+	padding-left: 10px;
+}
+
+.background {
+  background: linear-gradient(0deg,rgba(0, 0, 0, 1) 0%, #054D1F 100%);
+}
+
+.crt::before, .crt::after {
+  display: none;
+}
+
+body h1, body span {
+  text-shadow: 3px 3px black;
+  color: #40f939;
+}
+
+button {
+	background: rgba(3, 132, 252, 0.3);
+	border-style: hidden;
+	padding: 5px;
+	border-radius: 6px;
+	color: #54d7ff;
+	font-family: "Share Tech Mono", monospace;
+}
+
+button:hover {
+	background: rgba(3, 132, 252, 0.5);
+	color: #FFFFFF;
+}
+
+
+button:active {
+	background: rgba(1, 52, 112, 0.5);
+	color: #3ea9fa;
+}
+
+/* Switch style */
+
+.selectSolo {
+  position: relative;
+  bottom: 12;
+  display: inline-block;
+  width: 40px;
+  height: 20px;
+}
+
+.selectSolo input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(3, 132, 252, 0.3);
+  -webkit-transition: .4s;
+  transition: .4s;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 12px;
+  width: 12px;
+  left: 4px;
+  bottom: 4px;
+  background-color: white;
+  -webkit-transition: .4s;
+  transition: .4s;
+}
+
+input:checked + .slider {
+  background-color: rgba(3, 132, 252, 1);
+}
+
+input:checked + .slider:before {
+  -webkit-transform: translateX(20px);
+  -ms-transform: translateX(20px);
+  transform: translateX(20px);
+}

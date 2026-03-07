@@ -1,0 +1,13 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'playedwith.css' %}">
+<div class="friend-container" style="justify-content: space-between;">
+    <div class="friend-container">
+        <img src="{{player.profilePicMedium}}">
+        <a href="{% url 'player_stats' steamid=player.steamID %}">{{player.nickname}}</a>
+    </div>
+    <div class="playerinfo">
+        <div class="nickname-count">
+            <p>Matches:{{player.count}}</p>
+        </div>
+    </div>
+</div>
