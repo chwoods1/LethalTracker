@@ -33,6 +33,6 @@ This document contains the design diagrams created during the development of Let
 
 ## Sequence Diagram
 
-The following diagram shows how the web application, game mod, and Steam API interact with each other end to end.
+The following diagram shows how the web application, game mod, and database interact with each other end to end.
 
 ![Sequence Diagram](images/seq.png)
