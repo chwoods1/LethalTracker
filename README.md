@@ -57,7 +57,7 @@ Built as part of Michigan Tech's Team Software program.
 
 5. Run database migrations
    ```bash
-   docker exec chase-lethaltracker-1 python manage.py migrate
+   docker exec lethaltracker python manage.py migrate
    ```
 
 6. Visit `http://localhost:2000`

@@ -1,0 +1,31 @@
+services:
+  db:
+    image: postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  lethaltracker:
+    build:
+      context: ./lethaltrackerapp
+    command: python manage.py runserver 0.0.0.0:2000
+    volumes:
+      - ./lethaltrackerapp:/code
+    ports:
+      - "2000:2000"
+    depends_on:
+      - db
+    environment:
+      DB_HOST: db
+      DB_NAME: ${DB_NAME}
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+      SECRET_KEY: ${SECRET_KEY}
+      STEAM_API_KEY: ${STEAM_API_KEY}
+
+volumes:
+  postgres_data:
